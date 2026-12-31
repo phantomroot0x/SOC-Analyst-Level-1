@@ -119,3 +119,16 @@ echo "Investigation finding" >> ~/audit-notes.txt
 | `>>` | Append output to a file |
 
 **Key takeaway:** These commands are useful for basic Linux navigation, file inspection, filtering, and introductory log analysis.
+
+## Related Documentation
+
+- [Lesson Theory — What Is a Computer?](../README.md)
+- [Lab Overview and Practical Walkthrough](README.md)
+- [Investigation Findings and Security Analysis](findings.md)
+
+## Author
+
+**Muhammad Zubair — PHANTOM**
+
+- GitHub: [phantomroot0x](https://github.com/phantomroot0x)
+- LinkedIn: [Muhammad Zubair](https://www.linkedin.com/in/muhammad-zubair-a30395309/)
