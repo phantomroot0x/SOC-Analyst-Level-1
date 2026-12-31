@@ -1,337 +1,469 @@
-# Lesson 01: What Is a Computer?
+# What Is a Computer?
 
-**Learning Path:** Computer Fundamentals  
-**Course:** SOC Analyst Level 1  
-**Topic:** Introduction to Computers and Information Processing  
-**Practical Environment:** Simulated Linux Terminal  
-**Scenario:** Brightwater Clinic (Fictional)
+**Learning Path:** SOC Analyst Level 1  
+**Module:** Computer Fundamentals  
+**Lesson:** 01 — What Is a Computer?  
+**Author:** Muhammad Zubair (PHANTOM)  
+**GitHub:** [phantomroot0x](https://github.com/phantomroot0x)  
+**LinkedIn:** [Muhammad Zubair](https://www.linkedin.com/in/muhammad-zubair-a30395309/)
 
 ---
 
-## 1. Learning Objectives
+## 1. Introduction
 
-After completing this lesson, I should be able to:
+A computer is an electronic device that accepts data, processes it according to a set of instructions, produces information, and can store data for future use.
 
-- Define a computer and explain how it processes data.
-- Describe the four stages of the IPOS cycle.
-- Differentiate between hardware and software.
-- Identify general-purpose computers and embedded systems.
-- Explain the relationship between embedded systems and IoT.
-- Use basic Linux commands to inspect files, filter information, and identify security-relevant findings.
+Computers are used in almost every industry, including healthcare, banking, education, government, communication, and cybersecurity.
 
-## 2. What Is a Computer?
+From a cybersecurity perspective, understanding computers is essential because almost every security event involves a computer system, its hardware, software, data, or communication with other devices.
 
-A computer is an electronic device that accepts data, processes it according to instructions, and produces an output. It can also store data for future use.
+A SOC Analyst must understand how computers operate before investigating suspicious processes, unauthorized access, malicious files, network activity, or system-level attacks.
 
-Computers operate using binary data, represented by bits (`0` and `1`).
+## 2. Learning Objectives
+
+After completing this lesson, you should be able to:
+
+- Define what a computer is.
+- Explain the four basic functions of a computer: Input, Processing, Output, and Storage (IPOS).
+- Understand the difference between hardware and software.
+- Distinguish general-purpose computers from embedded systems.
+- Understand the role of embedded devices and the Internet of Things (IoT).
+- Explain how input validation relates to application security.
+- Identify basic security risks associated with computer systems and IoT devices.
+- Understand why computer fundamentals are important in cybersecurity and SOC operations.
+
+## 3. What Is a Computer?
+
+A computer is an electronic device that receives raw data, processes that data using instructions, generates meaningful results, and stores information when required.
+
+Computers operate using binary data, represented by two values:
+
+- `0` — Off
+- `1` — On
+
+These values are called **bits** (binary digits). A bit is the smallest unit of digital data.
+
+Multiple bits combine to represent numbers, characters, images, audio, videos, and other types of information.
+
+### Example
+
+When a user logs into an online banking application:
+
+1. The user enters a username and password.
+2. The application receives the submitted information.
+3. The system processes the credentials and checks them against the authentication system.
+4. The application displays an appropriate result, such as successful login or an authentication error.
+5. Relevant information may be stored in system logs or databases.
+
+This process demonstrates how a computer receives, processes, produces, and stores information.
+
+## 4. The IPOS Model
+
+The basic operation of a computer can be explained through four fundamental functions known as the **IPOS cycle**.
+
+IPOS stands for:
+
+1. Input
+2. Processing
+3. Output
+4. Storage
+
+### 4.1 Input
+
+Input is the data or instruction provided to a computer system.
 
 Examples include:
 
-- Desktop computers and laptops
-- Smartphones and servers
-- Routers and network printers
-- Smart cameras and thermostats
+- Keyboard input
+- Mouse clicks
+- Touchscreen interactions
+- Files uploaded through an application
+- Data received from network connections
+- Sensor readings from IoT devices
 
-**Cybersecurity perspective:** A computer is a system that processes data. Attackers may attempt to provide malicious input, exploit software vulnerabilities, or gain unauthorized access to data and system resources. Defenders must understand how data enters, gets processed, is stored, and leaves a system.
+**Cybersecurity relevance:**
 
-## 3. The IPOS Cycle
+Input is an important security boundary because applications receive data from users, devices, and external systems.
 
-IPOS represents the four fundamental stages of information processing:
+Attackers may submit specially crafted input to exploit weaknesses in an application.
 
-| Stage | Description | Example |
-|---|---|---|
-| Input | Data enters the system. | Entering a username and password. |
-| Processing | The CPU executes instructions and processes data. | A server verifies login credentials. |
-| Output | The system presents or sends the result. | Displaying an account dashboard. |
-| Storage | Data is retained for future use. | Saving login records in a log file. |
+Examples include:
 
-**Example: Bank login**
+- SQL Injection (SQLi)
+- Cross-Site Scripting (XSS)
+- Malformed file uploads
+- Command injection
+- Unexpected or oversized input
 
-1. Input: The user submits login credentials.
-2. Processing: The server verifies the submitted credentials against securely stored authentication data.
-3. Output: The application displays the login result.
-4. Storage: The system may record the login event for auditing and security monitoring.
+Applications should validate incoming data and use security controls appropriate to the context in which that data is processed.
 
-### RAM vs. Disk Storage
+### 4.2 Processing
 
-- **RAM:** Temporary working memory. Its contents are generally lost when power is removed.
-- **Disk/SSD:** Persistent storage. Data remains available after the computer is powered off, unless it is deleted or the storage is damaged.
+Processing is the operation performed on input data according to instructions provided by software.
 
-**Security relevance:** Authentication logs, application records, and system files are important sources of evidence during security investigations.
+Examples include:
 
-## 4. Hardware vs. Software
+- Calculating mathematical operations.
+- Checking login credentials.
+- Searching a database.
+- Processing uploaded files.
+- Applying business rules.
+- Analyzing network traffic.
+
+**Cybersecurity relevance:**
+
+Processing can become a security concern when software handles untrusted data incorrectly.
+
+For example, an application that builds SQL queries by directly concatenating user input may become vulnerable to SQL injection.
+
+Security controls should include:
+
+- Parameterized SQL queries.
+- Appropriate input validation.
+- Access control checks.
+- Safe handling of untrusted data.
+- Secure application logic.
+
+Input validation alone is not sufficient to prevent every injection vulnerability.
+
+### 4.3 Output
+
+Output is the information or result generated by a computer after processing data.
+
+Examples include:
+
+- Text displayed on a monitor.
+- Authentication success or failure messages.
+- Reports generated by an application.
+- Audio played through speakers.
+- Data returned through an API.
+- Alerts generated by security monitoring tools.
+
+**Cybersecurity relevance:**
+
+Applications must handle output securely.
+
+For example, displaying untrusted user input directly on a webpage without proper context-aware output encoding can create a Cross-Site Scripting (XSS) vulnerability.
+
+Output should be protected against unauthorized disclosure, manipulation, and misuse.
+
+### 4.4 Storage
+
+Storage is the process of saving data so that it can be accessed later.
+
+There are two important categories to understand:
+
+**Primary memory — RAM**
+
+- RAM stands for Random Access Memory.
+- It temporarily holds data and instructions currently being used by the computer.
+- It is generally volatile, meaning its contents are lost when power is removed.
+
+**Secondary storage — persistent storage**
+
+Examples include:
+
+- Hard Disk Drives (HDDs).
+- Solid-State Drives (SSDs).
+- USB flash drives.
+- Memory cards.
+
+Persistent storage retains data even after the computer is powered off.
+
+**Cybersecurity relevance:**
+
+Storage contains valuable information that attackers may attempt to access, modify, encrypt, or steal.
+
+Examples of security concerns include:
+
+- Unauthorized access to files.
+- Data theft.
+- Ransomware encryption.
+- Sensitive information exposure.
+- Improper storage of passwords and credentials.
+- Unauthorized modification of system files.
+
+Security controls include access permissions, encryption, backups, secure deletion practices, and monitoring.
+
+## 5. Hardware vs. Software
+
+A computer system consists of two major components: hardware and software.
+
+### 5.1 Hardware
+
+Hardware refers to the physical components of a computer that can be physically touched.
+
+Examples:
+
+| Hardware Component | Purpose |
+|---|---|
+| CPU | Executes instructions and performs processing. |
+| RAM | Temporarily stores active data and instructions. |
+| HDD | Provides persistent data storage. |
+| SSD | Provides faster persistent data storage. |
+| Motherboard | Connects and allows communication between components. |
+| Network Interface Card (NIC) | Enables network communication. |
+| Keyboard | Provides user input. |
+| Monitor | Displays visual output. |
+| Router | Directs network traffic between networks. |
+| Printer | Produces physical output. |
+
+### 5.2 Software
+
+Software refers to the programs and instructions that tell computer hardware what to do.
+
+Examples include:
+
+- Operating systems such as Windows and Linux.
+- Web browsers.
+- Database management systems.
+- Antivirus applications.
+- Security monitoring tools.
+- Office applications.
+- Network monitoring software.
+
+### 5.3 Difference Between Hardware and Software
 
 | Hardware | Software |
 |---|---|
-| Physical components of a computer. | Programs and instructions executed by the computer. |
-| CPU, RAM, motherboard, SSD, keyboard. | Windows, Linux, browsers, applications. |
-| Can be physically inspected. | Can be installed, updated, configured, or executed. |
+| Physical components | Programs and instructions |
+| Can be physically touched | Cannot be physically touched |
+| Executes instructions | Provides instructions |
+| Example: CPU, RAM, SSD | Example: Windows, Linux, Chrome |
 
-Both are necessary for a functioning computer.
+Both hardware and software are essential for a computer system to function.
 
-**Security relevance:** Software vulnerabilities can allow attackers to access or manipulate hardware resources, such as memory, storage, and network interfaces.
+**Cybersecurity relevance:**
 
-## 5. General-Purpose Computers and Embedded Systems
-
-### General-purpose computers
-
-Designed to perform many different tasks by running different applications.
+Hardware and software can both introduce security risks.
 
 Examples:
-- Desktop computers
-- Laptops
-- Smartphones
-- Servers
 
-### Embedded systems
+- Hardware vulnerabilities and insecure firmware.
+- Outdated operating systems.
+- Vulnerable applications.
+- Misconfigured services.
+- Unauthorized software installations.
+- Malicious programs.
 
-Computing systems built into larger devices to perform specific functions.
+A SOC Analyst may investigate suspicious software execution, unauthorized hardware connections, firmware-related weaknesses, or unusual system activity.
 
-Examples:
-- Smart thermostats
-- Network printers
-- Routers
-- Security cameras
-- Door badge readers
-- Automotive anti-lock braking systems (ABS)
+## 6. General-Purpose Computers
 
-### Internet of Things (IoT)
+A general-purpose computer is designed to perform many different tasks rather than one specific function.
 
-IoT refers to physical devices connected to a network that can exchange data or communicate with other systems.
+Examples include:
 
-Many IoT devices have security weaknesses because of:
-- Default or weak passwords
-- Outdated firmware
-- Limited security features
-- Poor network segmentation
-- Unnecessary exposed services
+- Desktop computers.
+- Laptops.
+- Servers.
+- Workstations.
 
-**Defensive measures:**
+General-purpose computers can run different operating systems and applications depending on their intended use.
 
-1. Change default credentials.
-2. Install vendor firmware updates.
-3. Disable unnecessary services.
-4. Place IoT devices on a separate VLAN.
-5. Restrict communication between IoT devices and critical systems.
+### Security considerations
 
-## 6. Input Validation and Application Security
+These systems commonly require:
 
-Input validation checks whether submitted data meets the application's expected requirements.
+- Operating system updates.
+- Endpoint protection.
+- User access controls.
+- Firewall configuration.
+- Security monitoring.
+- Secure software installation.
+- Regular vulnerability management.
 
-For example, a login form may reject:
-- Usernames exceeding the permitted length.
-- Unsupported or forbidden characters.
-- Unexpected input formats.
+For a SOC Analyst, general-purpose computers are important sources of security telemetry, including authentication events, process execution, file changes, and network activity.
 
-Poor input handling can contribute to vulnerabilities such as:
+## 7. Embedded Systems
 
-- **SQL Injection (SQLi):** Malicious input manipulates database queries.
-- **Cross-Site Scripting (XSS):** Malicious script content is injected into a web application and executed in another user's browser.
+An embedded system is a computer system designed to perform a specific function within a larger device.
 
-Input validation is useful, but it is not a complete defence. Applications should also use:
+Unlike general-purpose computers, embedded systems are usually built for a limited and predefined set of tasks.
+
+Examples include:
+
+- Routers.
+- Network printers.
+- Smart thermostats.
+- Security cameras.
+- Door access or badge readers.
+- Smart refrigerators.
+- Industrial control devices.
+
+An embedded system may contain a processor, memory, firmware, and communication capabilities.
+
+### General-Purpose vs. Embedded Systems
+
+| General-Purpose Computer | Embedded System |
+|---|---|
+| Designed for multiple tasks | Designed for specific tasks |
+| Runs many applications | Usually runs specialized software |
+| Examples: laptop, desktop, server | Examples: router, camera, thermostat |
+| Often supports flexible software installation | Often has limited software and configuration options |
+
+## 8. Internet of Things (IoT)
+
+The Internet of Things (IoT) refers to physical devices connected to a network that can collect, exchange, or process data.
+
+Examples include:
+
+- Smart cameras.
+- Smart thermostats.
+- Smart refrigerators.
+- Wearable devices.
+- Smart lighting systems.
+- Industrial sensors.
+
+Many IoT devices are embedded systems, although the two terms are not identical. An embedded system does not necessarily need network connectivity to be an embedded system.
+
+### 8.1 Common IoT Security Risks
+
+IoT devices can introduce security weaknesses when they are not properly configured or maintained.
+
+Common risks include:
+
+**Default credentials**
+
+Some devices are deployed with default usernames and passwords that are never changed.
+
+**Outdated firmware**
+
+Devices may contain known vulnerabilities because firmware updates are not installed.
+
+**Weak authentication**
+
+Poor authentication mechanisms may allow unauthorized users to access device management interfaces.
+
+**Insecure network exposure**
+
+Devices may expose management services or communicate over networks without adequate protection.
+
+**Limited monitoring**
+
+Some IoT devices provide limited logging and security visibility, making suspicious activity harder to detect.
+
+### 8.2 IoT Security Recommendations
+
+To reduce IoT security risks:
+
+1. Change default usernames and passwords.
+2. Use strong, unique authentication credentials.
+3. Install firmware updates from trusted vendors.
+4. Disable unnecessary services and interfaces.
+5. Restrict access to device management interfaces.
+6. Place IoT devices on separate network segments or VLANs where appropriate.
+7. Monitor network traffic for unexpected communication.
+8. Replace unsupported devices when necessary.
+
+Network segmentation can reduce the potential impact of a compromised IoT device, but it does not eliminate all risks.
+
+## 9. Input Validation and Application Security
+
+Input validation is the process of checking whether submitted data meets the expected requirements before an application processes it.
+
+For example, a login form may enforce:
+
+- Maximum username length.
+- Allowed characters.
+- Required fields.
+- Expected data types.
+- Appropriate input formats.
+
+### 9.1 Why Input Validation Matters
+
+Applications receive data from users, external systems, and network connections.
+
+If an application accepts unexpected or malicious input without proper handling, it may become vulnerable to attacks.
+
+Examples include:
+
+- SQL Injection (SQLi).
+- Cross-Site Scripting (XSS).
+- Command injection.
+- Path traversal.
+- Malformed input attacks.
+
+### 9.2 Important Security Controls
+
+Input validation is only one part of secure application development.
+
+Additional protections include:
 
 - Parameterized SQL queries to prevent SQL injection.
-- Context-aware output encoding to reduce XSS risk.
-- Server-side validation rather than relying only on browser-side checks.
-- Appropriate access controls and error handling.
+- Context-aware output encoding to reduce XSS risks.
+- Server-side validation.
+- Proper authentication and authorization.
+- Secure error handling.
+- Logging and monitoring.
 
-**SOC perspective:** Repeated rejected requests from one source IP may indicate probing or automated testing. However, rejected requests alone do not prove a successful attack.
+A rejected input does not automatically mean that an attack was successfully prevented, nor does it prove that the request was malicious. Security conclusions require investigation and supporting evidence.
 
-## 7. Practical Lab: Brightwater Clinic
+## 10. Why Computer Fundamentals Matter in SOC Operations
 
-### Scenario
+A Security Operations Center (SOC) monitors systems, investigates security alerts, identifies suspicious activity, and supports incident response.
 
-Brightwater Clinic is a fictional medical practice. The IT lead, Dana, requested an initial review of its device inventory and patient portal logs.
+Understanding computer fundamentals helps SOC Analysts interpret what they observe.
 
-The practice environment provided a simulated Linux terminal on `bw-srv-01`.
+Examples:
 
-### Task 1: Read the handover notes
-
-**Command:**
-
-```bash
-cat notes.txt
-```
-
-**Purpose:** Display the contents of a text file.
-
-**Finding:** The IT lead requested a device inventory review, system hardware information, firmware information, and process inspection.
-
-### Task 2: Inspect the device inventory
-
-**Commands:**
-
-```bash
-cd inventory/
-ls
-cat devices.csv
-```
-
-**Purpose:**
-- `cd inventory/` changes the current directory.
-- `ls` lists directory contents.
-- `cat devices.csv` displays the inventory file.
-
-**Finding:** The inventory contained general-purpose computers and embedded devices across different network segments.
-
-| Hostname | Device | Type | Network |
-|---|---|---|---|
-| bw-srv-01 | File and patient-portal server | General-purpose | Servers |
-| bw-desk-02 | Reception desktop PC | General-purpose | Office |
-| bw-lap-07 | Doctor laptop | General-purpose | Office |
-| bw-rtr-01 | Router and firewall | Embedded | Servers |
-| bw-prn-01 | Network printer | Embedded | IoT |
-| bw-thermo-01 | Smart thermostat | Embedded | Office |
-| bw-cam-03 | Security camera | Embedded | IoT |
-| bw-badge-01 | Door badge reader | Embedded | IoT |
-
-### Task 3: Count embedded devices
-
-**Command:**
-
-```bash
-grep -c embedded devices.csv
-```
-
-**Purpose:**
-- `grep` searches for matching text.
-- `-c` counts matching lines instead of displaying them.
-- `embedded` is the search term.
-- `devices.csv` is the target file.
-
-**Output:**
-
-```text
-5
-```
-
-**Finding:** The inventory contains five embedded devices.
-
-### Task 4: Identify the embedded device on the office network
-
-**Command:**
-
-```bash
-grep embedded devices.csv | grep office
-```
-
-**Purpose:**
-- The first `grep` filters lines containing `embedded`.
-- The pipe (`|`) passes the first command's output to the next command.
-- The second `grep` filters those results for `office`.
-
-**Output:**
-
-```text
-bw-thermo-01,smart thermostat,embedded,office
-```
-
-**Finding:** `bw-thermo-01`, the smart thermostat, is an embedded device connected to the office network.
-
-**Security concern:** An IoT device on the office network may increase the attack surface. It should be reviewed and, where appropriate, moved to a dedicated IoT VLAN with restricted access to internal systems.
-
-### Task 5: Inspect rejected application inputs
-
-**Command:**
-
-```bash
-grep REJECTED /var/log/portal/app.log
-```
-
-**Purpose:** Search the patient portal application log for entries containing `REJECTED`.
-
-**Output:**
-
-```text
-2026-11-06T09:14:37Z REJECTED src=203.0.113.77 form=login reason="username longer than 64 characters"
-
-2026-11-06T09:14:52Z REJECTED src=203.0.113.77 form=login reason="username contains forbidden characters"
-
-2026-11-06T09:15:03Z REJECTED src=203.0.113.77 form=search reason="query longer than 200 characters"
-```
-
-**Findings:**
-- Three rejected input attempts were recorded.
-- All three events originated from `203.0.113.77`.
-- Two attempts targeted the login form.
-- One attempt targeted the search form.
-- The application rejected the inputs because they violated its validation rules.
-
-**Security interpretation:** These events are consistent with input probing. Further investigation would be required to determine the source, intent, and whether any requests succeeded.
-
-### Task 6: Record the findings
-
-**Command:**
-
-```bash
-echo "Findings: bw-thermo-01 (embedded) on office network. Portal rejected 3 inputs from 203.0.113.77 on 09:14 UTC." >> ~/audit-notes.txt
-```
-
-**Purpose:**
-- `echo` prints the supplied text.
-- `>>` appends the text to a file.
-- `~/audit-notes.txt` identifies the report file in the user's home directory.
-- Unlike `>`, `>>` does not overwrite existing content.
-
-**Finding:** The initial security observations were recorded in `audit-notes.txt`.
-
----
-
-## 8. Final Lab Findings
-
-| Investigation item | Result |
+| Computer Concept | SOC Application |
 |---|---|
-| Total devices listed | 8 |
-| General-purpose computers | 3 |
-| Embedded devices | 5 |
-| Embedded device on office network | `bw-thermo-01` |
-| Rejected portal requests | 3 |
-| Source IP | `203.0.113.77` |
-| Affected application forms | Login and search |
-| Report file | `~/audit-notes.txt` |
+| Input | Investigating suspicious user input and application requests |
+| Processing | Understanding process execution and application behavior |
+| Output | Reviewing application responses and security alerts |
+| Storage | Investigating file changes, data theft, and ransomware |
+| Hardware | Understanding endpoint components and connected devices |
+| Software | Investigating applications, processes, and malicious programs |
+| Embedded systems | Assessing risks involving routers, cameras, and printers |
+| IoT | Investigating insecure or unexpected device communication |
+| Input validation | Understanding application security failures and rejected requests |
 
-### Recommended defensive actions
+A SOC Analyst should understand the system being monitored before drawing conclusions from its alerts.
 
-1. Review the network placement of `bw-thermo-01`.
-2. Check its firmware version and update status.
-3. Review the three rejected requests and search for related events.
-4. Check whether the source IP generated successful requests or other suspicious activity.
-5. Preserve relevant logs for further investigation.
+## 11. Key Takeaways
 
-**Important:** The lab did not establish that the source IP successfully compromised the portal. It demonstrated how to identify and document suspicious input activity.
+- A computer receives, processes, produces, and stores information.
+- Computers represent information using binary values: `0` and `1`.
+- IPOS stands for Input, Processing, Output, and Storage.
+- RAM is generally volatile, while HDDs and SSDs provide persistent storage.
+- Hardware consists of physical components; software consists of programs and instructions.
+- General-purpose computers support multiple tasks.
+- Embedded systems are designed for specific functions.
+- IoT devices introduce additional security concerns, particularly when they use weak credentials, outdated firmware, or insecure network configurations.
+- Input validation helps control untrusted data, but must be combined with other application security controls.
+- Computer fundamentals provide the foundation for understanding SOC monitoring and investigations.
 
-## 9. Knowledge Check — Answer Key
+## 12. Practical Lab
 
-1. **Four IPOS stages:** Input, Processing, Output, Storage.
-2. **Saving a document to a hard drive:** Storage.
-3. **A Wi-Fi-connected smart refrigerator:** An embedded IoT system.
-4. **Why is Input critical to cybersecurity?** It is a common entry point for malicious data, including SQL injection attempts.
-5. **Number of embedded devices:** 5.
-6. **Embedded device on the office network:** `bw-thermo-01`.
-7. **Source IP of rejected requests:** `203.0.113.77`.
+The lesson includes a simulated security audit scenario involving Brightwater Clinic.
 
-## 10. Key Takeaways
+The practical exercise covers:
 
-- Computers accept, process, output, and store data.
-- IPOS explains the basic information-processing cycle.
-- Hardware and software work together.
-- Embedded systems and IoT devices are part of an organization's attack surface.
-- Input validation helps reject unexpected or malicious data.
-- Linux commands such as `cat`, `ls`, `cd`, and `grep` are useful for basic system inspection and log analysis.
-- SOC analysts must distinguish observed evidence from assumptions about attacker intent.
+- Reading a system instruction file.
+- Inspecting a device inventory.
+- Identifying embedded devices.
+- Filtering devices by category and location.
+- Reviewing rejected application input events.
+- Recording investigation observations.
 
-## 11. Practical Environment and Limitations
+**See the [Lab Documentation](lab/README.md) for the practical exercise.**
 
-This lesson used a browser-based simulated Linux terminal.
+## 13. Related Documentation
 
-The commands and findings documented here describe the fictional Brightwater Clinic environment. They should not be treated as observations from a real production network.
+- [Lab Overview and Walkthrough](lab/README.md)
+- [Linux Commands Reference](lab/commands.md)
+- [Investigation Findings and Security Analysis](lab/findings.md)
 
-The simulation also saved its practice history privately; it did not provide verified assessment completion.
+## 14. Author
+
+**Muhammad Zubair — PHANTOM**
+
+Computer Science Student | Cybersecurity | SOC Operations | Network Security | DFIR
+
+- GitHub: [phantomroot0x](https://github.com/phantomroot0x)
+- LinkedIn: [Muhammad Zubair](https://www.linkedin.com/in/muhammad-zubair-a30395309/)
 
 ---
 
-**Learning status:** Completed  
-**Next topic:** Windows Fundamentals
-
-**PHANTOM | SOC Analyst Learning Journey**  
-*Learn. Practise. Investigate. Document.*
+*This documentation represents my learning journey through SOC Analyst Level 1 concepts and practical exercises. The explanations and investigation notes are independently documented for educational purposes.*
