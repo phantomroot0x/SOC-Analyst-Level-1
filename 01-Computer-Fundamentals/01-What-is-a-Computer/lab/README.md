@@ -430,21 +430,6 @@ These skills are foundational for later SOC activities such as log analysis, end
 - [Linux Commands](commands.md)
 - [Investigation Findings](findings.md)
 
-## 12. Screenshots and Evidence
-
-Screenshots may be added to the `screenshots/` directory to demonstrate the actual lab work.
-
-Recommended evidence:
-
-1. Initial instructions displayed using `cat notes.txt`.
-2. Device inventory displayed using `cat devices.csv`.
-3. Embedded device count using `grep -c`.
-4. Office embedded device identified using the pipe command.
-5. Rejected application events displayed from the log.
-6. Final investigation note appended to `audit-notes.txt`.
-
-Only include screenshots that genuinely represent the work performed. Do not create screenshots of simulated results and present them as real system evidence.
-
 ## 13. Author
 
 **Muhammad Zubair — PHANTOM**
