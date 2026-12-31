@@ -95,3 +95,16 @@ Further investigation would be necessary before declaring a security incident.
 **Finding status:** Documented  
 **Investigation scope:** Introductory inventory and log review  
 **PHANTOM | SOC Analyst Learning Journey**
+
+## Related Documentation
+
+- [Lesson Theory — What Is a Computer?](../README.md)
+- [Lab Overview and Practical Walkthrough](README.md)
+- [Linux Commands Reference](commands.md)
+
+## Author
+
+**Muhammad Zubair — PHANTOM**
+
+- GitHub: [phantomroot0x](https://github.com/phantomroot0x)
+- LinkedIn: [Muhammad Zubair](https://www.linkedin.com/in/muhammad-zubair-a30395309/)
