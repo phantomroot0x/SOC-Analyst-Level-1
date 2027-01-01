@@ -87,8 +87,6 @@ Input is an important security boundary because applications receive data from u
 
 Attackers may submit specially crafted input to exploit weaknesses in an application.
 
-### **4.1 Input**
-
 **Real-world analogy**
 
 Imagine a receptionist receiving a patient's name. The name is the input, which the receptionist uses to find the patient's record.
