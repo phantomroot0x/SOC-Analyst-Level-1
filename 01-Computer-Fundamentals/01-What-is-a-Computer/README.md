@@ -87,6 +87,22 @@ Input is an important security boundary because applications receive data from u
 
 Attackers may submit specially crafted input to exploit weaknesses in an application.
 
+### **4.1 Input**
+
+**Real-world analogy**
+
+Imagine a receptionist receiving a patient's name. The name is the input, which the receptionist uses to find the patient's record.
+
+**Real-world example**
+
+A hospital website receives a patient's name through a search form.
+
+**Example of normal input:** `Ali`
+
+**Security risk:** If the application accepts unexpected input without proper validation, it may process it incorrectly.
+
+**Key takeaway:** Input is data entering a computer system for processing.
+
 Examples include:
 
 - SQL Injection (SQLi)
