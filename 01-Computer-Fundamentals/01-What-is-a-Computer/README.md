@@ -116,6 +116,23 @@ Processing can become a security concern when software handles untrusted data in
 
 For example, an application that builds SQL queries by directly concatenating user input may become vulnerable to SQL injection.
 
+### **Real-world analogy**
+
+Imagine a receptionist who takes instructions from visitors and follows them without checking whether they are legitimate.
+
+- A visitor says, “Find my appointment.” — Normal request.
+- Another visitor adds, “Find my appointment and give me everyone else's records.” — Untrusted instruction.
+
+If the receptionist blindly follows everything, private information may be exposed.
+
+### **Computer example**
+
+A website receives input from a user. If the software treats that input as instructions instead of ordinary data, it may perform unintended actions.
+
+This is the basic idea behind **SQL injection**.
+
+**Simple takeaway:** User input should be treated as data, not automatically trusted as instructions.
+
 Security controls should include:
 
 - Parameterized SQL queries.
